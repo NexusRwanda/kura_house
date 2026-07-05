@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>KURA - HOUSE</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="" name="keywords">
+    <meta content="" name="description">
+
+    <!-- Favicon -->
+    <link href="https://res.cloudinary.com/disrdp2si/image/upload/v1783172676/hero_lybli2.jpg" rel="icon">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+ 
+    <link href="lib/animate/animate.min.css" rel="stylesheet">
+    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+
+
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+
+   
+    <link href="css/style.css" rel="stylesheet">
+</head>
+
+<body>
+    
+    <!-- Spinner Start -->
+    <!-- <div id="spinner" class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+        <div class="spinner-grow text-primary" role="status"></div>
+    </div> -->
+    <!-- Spinner End -->
+
+
+    <!-- Navbar Start -->
+    <div class="container-fluid fixed-top px-0 wow fadeIn" data-wow-delay="0.1s">
+        <div class="top-bar text-white-50 row gx-0 align-items-center d-none d-lg-flex">
+            <div class="col-lg-6 px-5 text-start">
+                <small><i class="fa fa-map-marker-alt me-2"></i>Kigali - Rwanda</small>
+                <small class="ms-4"><i class="fa fa-envelope me-2"></i>info@kurahouse.org</small>
+            </div>
+            
+        </div>
+
+        <nav class="navbar navbar-expand-lg navbar-dark py-lg-0 px-lg-5 wow fadeIn" data-wow-delay="0.1s">
+            <a href="index.html" class="navbar-brand ms-4 ms-lg-0">
+                <h1 class="fw-bold text-primary m-0">KURA<span class="text-white">HOUSE</span></h1>
+            </a>
+            <button type="button" class="navbar-toggler me-4" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <div class="navbar-nav ms-auto p-4 p-lg-0">
+                    <a href="index.html" class="nav-item nav-link active">Home</a>
+                    <a href="#about" class="nav-item nav-link">About</a>
+                    <a href="event.html" class="nav-item nav-link">Events</a>
+                     <a href="index.html#team" class="nav-item nav-link">team</a>
+                   <a href="project.html" class="nav-item nav-link">projects</a>                   
+                    <a href="contact.html" class="nav-item nav-link">Contact</a>
+                </div>
+                <div class="d-none d-lg-flex ms-2">
+                    <a  class="btn btn-outline-primary py-2 px-3" href="#donate">
+                        Donate Now
+                        <div class="d-inline-flex btn-sm-square bg-white text-primary rounded-circle ms-2">
+                            <i class="fa fa-arrow-right"></i>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </div>
+    <!-- Navbar End -->
+
+
+
+    <!-- Page Header Start -->
+    <div class="container-fluid page-header mb-5 wow fadeIn" data-wow-delay="0.1s">
+        <div class="container text-center">
+            <h1 class="display-4 text-white animated slideInDown mb-4">Events</h1>
+            <nav aria-label="breadcrumb animated slideInDown">
+                <ol class="breadcrumb justify-content-center mb-0">
+                    <li class="breadcrumb-item"><a class="text-white" href="#">Home</a></li>
+                    <li class="breadcrumb-item"><a class="text-white" href="#">Pages</a></li>
+                    <li class="breadcrumb-item text-primary active" aria-current="page">Events</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+   
+      
+    
+  <script>
+    // Modal behavior & dynamic population
+    (function(){
+      const cards = document.querySelectorAll('.event-card');
+      const overlay = document.getElementById('event-modal');
+      const modalImage = document.getElementById('modal-image');
+      const modalTitle = document.getElementById('modal-title');
+      const modalDate = document.getElementById('modal-date');
+      const modalLocation = document.getElementById('modal-location');
+      const modalDesc = document.getElementById('modal-desc');
+      const btnClose = document.getElementById('modal-close');
+      const btnBack = document.getElementById('modal-back');
+      const overlayEl = overlay;
+      let lastFocused = null;
+
+      function openModalFromCard(card){
+        const title = card.dataset.title || 'Event';
+        const date = card.dataset.date || '';
+        const location = card.dataset.location || '';
+        const image = card.dataset.image || '';
+        const full = card.dataset.full || '';
+
+        modalTitle.textContent = title;
+        modalDate.textContent = date;
+        modalLocation.textContent = location;
+        modalDesc.textContent = full;
+        modalImage.src = image;
+        modalImage.alt = title + ' — image';
+
+        // show overlay
+        overlayEl.classList.add('open');
+        overlayEl.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+
+        // focus management
+        lastFocused = document.activeElement;
+        btnClose.focus();
+      }
+
+      function closeModal(){
+        overlayEl.classList.remove('open');
+        overlayEl.setAttribute('aria-hidden','true');
+        document.body.style.overflow = '';
+        // return focus to last focused element if available
+        if(lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
+      }
+
+      cards.forEach(card => {
+        const btn = card.querySelector('.read-more-btn');
+        if(btn){
+          btn.addEventListener('click', () => openModalFromCard(card));
+        }
+      });
+
+      // close button
+      btnClose.addEventListener('click', closeModal);
+      btnBack.addEventListener('click', closeModal);
+
+      // click outside modal content closes it
+      overlayEl.addEventListener('click', (e) => {
+        if(e.target === overlayEl) closeModal();
+      });
+
+      // escape closes modal
+      document.addEventListener('keydown', (e) => {
+        if(e.key === 'Escape' && overlayEl.classList.contains('open')) closeModal();
+      });
+
+      // example placeholder for share/download action
+      document.getElementById('modal-share').addEventListener('click', () => {
+        alert('Implement share/download logic here (e.g., share links, download gallery).');
+      });
+
+    })();
+  </script>
+
+    <!-- Causes Start -->
+
+      <style>
+    :root{
+      --page-bg: white;      /* soft nature background */
+      --card-bg: #ffffff;
+      --accent: #128a43;       /* green accent (nature) */
+      --muted: #6b7280;
+      --radius: 12px;
+      --shadow: 0 8px 30px rgba(17,24,39,0.08);
+      --max-width: 1200px;
+      --gap: 20px;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    .byose{
+      height:100%;
+      margin:0;
+      background: var(--page-bg);
+      color: #0f1724;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:32px;
+      display:flex;
+      justify-content:center;
+    }
+
+    .wrap{
+      width:100%;
+      max-width: var(--max-width);
+    }
+
+    header{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:10px;
+      margin-bottom:18px;
+    }
+
+    header h1{
+      margin:0;
+      font-size:20px;
+      letter-spacing:-0.2px;
+    }
+
+    header p{
+      margin:0;
+      color:var(--muted);
+      font-size:14px;
+    }
+
+    /* Grid: 3 per row (desktop), 2 (tablet), 1 (mobile) */
+    .events-grid{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--gap);
+      align-items:start;
+    }
+
+    @media (max-width: 960px){
+      .events-grid{ grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px){
+      .events-grid{ grid-template-columns: 1fr; }
+    }
+
+    /* Card */
+    .event-card{
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display:flex;
+      flex-direction:column;
+      transition: transform .18s ease, box-shadow .18s ease;
+      border: 1px solid rgba(15,23,36,0.04);
+    }
+    .event-card:hover{
+      transform: translateY(-6px);
+      box-shadow: 0 14px 40px rgba(17,24,39,0.12);
+    }
+
+    .event-media{
+      width:100%;
+      aspect-ratio: 16/9;
+      background: #e6f3ea;
+      position:relative;
+      overflow:hidden;
+    }
+    .event-media img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+      transition: transform .45s cubic-bezier(.2,.9,.3,1);
+    }
+    .event-card:hover .event-media img{ transform: scale(1.03); }
+
+    .event-content{
+      padding:16px;
+      display:flex;
+      gap:12px;
+      flex-direction:column;
+      flex:1 1 auto;
+    }
+
+    .meta{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      font-size:13px;
+      color:var(--muted);
+    }
+
+    .badge{
+      padding:6px 10px;
+      border-radius:999px;
+      background: rgba(18,138,67,0.10);
+      color:orange;
+      font-weight:700;
+      font-size:13px;
+      border: 1px solid rgba(18,138,67,0.08);
+    }
+
+    h3.title{
+      margin:0;
+      font-size:16px;
+      line-height:1.25;
+      color: #071426;
+    }
+
+    p.desc{
+      margin:0;
+      color: #374151;
+      font-size:14px;
+      line-height:1.5;
+      display:-webkit-box;
+      -webkit-line-clamp: 3; /* show 3 lines */
+      -webkit-box-orient: vertical;
+      overflow:hidden;
+    }
+
+    .card-footer{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:8px;
+      margin-top:auto;
+    }
+
+    .read-more-btn{
+      background:transparent;
+      border: none;
+      color: var(--accent);
+      font-weight:700;
+      cursor:pointer;
+      padding:8px 10px;
+      border-radius:8px;
+      transition: background .12s ease;
+    }
+    .read-more-btn:focus{ outline: 3px solid rgba(18,138,67,0.15); outline-offset:2px; }
+
+    .info{
+      font-size:13px;
+      color:var(--muted);
+    }
+
+    /* Modal (dialog) */
+    .modal-overlay{
+      position:fixed;
+      inset:0;
+      display:none;
+      align-items:center;
+      justify-content:center;
+      background: rgba(2,6,23,0.5);
+      z-index:1200;
+      padding:20px;
+    }
+    .modal-overlay.open{ display:flex; }
+
+    .modal{
+      width:100%;
+      max-width:900px;
+      background: #fff;
+      border-radius:14px;
+      overflow:hidden;
+      box-shadow: 0 20px 60px rgba(2,6,23,0.4);
+      transform: translateY(12px);
+      transition: transform .18s ease, opacity .18s ease;
+    }
+
+    .modal-grid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:0;
+    }
+    @media (max-width:800px){
+      .modal-grid{ grid-template-columns: 1fr; }
+    }
+
+    .modal-media{
+      min-height: 260px;
+      overflow:hidden;
+      background:#e9f6ee;
+    }
+    .modal-media img{ width:100%; height:100%; object-fit:cover; display:block; }
+
+    .modal-body{
+      padding:18px;
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+    }
+    .modal-body h2{ margin:0; font-size:20px; }
+    .modal-body .meta{ margin-top:4px; }
+    .modal-body p{ margin:0; color:#334155; line-height:1.6; }
+
+    .modal-close{
+      margin-left:auto;
+      background:transparent;
+      border:none;
+      font-weight:700;
+      color:var(--muted);
+      cursor:pointer;
+      padding:8px 10px;
+      border-radius:8px;
+    }
+    .modal-actions{
+      display:flex;
+      gap:8px;
+      margin-top:8px;
+      align-items:center;
+    }
+    .btn-secondary{
+      border:1px solid rgba(15,23,36,0.06);
+      background:transparent;
+      padding:8px 12px;
+      border-radius:8px;
+      cursor:pointer;
+    }
+    .btn-primary{
+      background: linear-gradient(90deg,#0f9a4b,#128a43);
+      color:white;
+      padding:8px 12px;
+      border-radius:8px;
+      border:none;
+      cursor:pointer;
+      font-weight:700;
+    }
+
+    /* small helper */
+    .sr-only{ position:absolute !important; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+  </style>
+</head>
+ <section class="byose">
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Past Events</h1>
+        <p>Highlights from our community programs — photos and summaries from events we've already held.</p>
+      </div>
+
+      <div>
+        <!-- optional: filter/search placeholders -->
+        <small style="color:var(--muted)">Showing recent events</small>
+      </div>
+    </header>
+
+    <main>
+      <section class="events-grid" aria-label="Past events list">
+
+        <!-- Event card 1 -->
+        <article class="event-card" data-title="Community Tree Planting Day"
+                 data-date="Aug 20, 2025"
+                 data-location="Kigali — Gisozi"
+                 data-image="https://res.cloudinary.com/disrdp2si/image/upload/v1783172679/bg__cdj9dd.png"
+                 data-full="Over 120 volunteers joined our tree planting day to restore a damaged slope area. We planted 3,000 native seedlings and trained local youth on tree care and soil preservation. The event promoted biodiversity, reduced erosion and created livelihood opportunities through nursery management.">
+          <div class="event-media" aria-hidden="true">
+            <img src="https://res.cloudinary.com/disrdp2si/image/upload/v1783172679/bg__cdj9dd.png" alt="Volunteers planting trees" />
+          </div>
+
+          <div class="event-content">
+            
+            <div class="meta">
+              <span class="badge">Education</span>
+              <span class="info">Aug 20, 2025 • Gisozi</span>
+            </div>
+
+            <h3 class="title">Foster primary Education </h3>
+
+            <p class="desc">              
+             and map areas for future reforestation. The activity focused on slope stabilization and youth engagement.
+            </p>
+
+            <div class="card-footer">
+            
+              <button style="background-color: orange;color: white;" class="read-more-btn" aria-haspopup="dialog">Read more</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Event card 2 -->
+        <article class="event-card" data-title="Nutrition & Mothercare Workshop"
+                 data-date="Jul 10, 2025"
+                 data-location="Ruhango — Community Hall"
+                 data-image="https://res.cloudinary.com/disrdp2si/image/upload/v1783172683/bg_2_lexuen.png"
+                 data-full="This workshop trained 85 mothers on nutrition, breastfeeding best practices, hygiene and kitchen gardening. Practical sessions included making nutrient-dense meals using affordable local ingredients. The workshop linked participants to local health services and peer-support groups.">
+          <div class="event-media" aria-hidden="true">
+            <img src="https://res.cloudinary.com/disrdp2si/image/upload/v1783172683/bg_2_lexuen.png" alt="Participants at mothercare workshop" />
+          </div>
+
+          <div class="event-content">
+            <div class="meta">
+              <span class="badge">Education</span>
+              <span class="info">Jul 10, 2025 • Ruhango</span>
+            </div>
+
+            <h3 class="title">Nutrition & Mothercare Workshop</h3>
+
+            <p class="desc">
+              Practical, hands-on training for mothers about child nutrition, hygiene and home kitchen gardening to
+              improve family food security and early-child development outcomes.
+            </p>
+
+            <div class="card-footer">
+          
+              <button style="background-color: orange;color: white;"  class="read-more-btn" aria-haspopup="dialog">Read more</button>
+            </div>
+          </div>
+        </article>
+
+
+      
+
+        <!-- Event card 3 -->
+        <article class="event-card" data-title="Youth Coding Bootcamp Graduation"
+                 data-date="Jun 05, 2025"
+                 data-location="Gisenyi — ALX Hub"
+                 data-image="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1400&auto=format&fit=crop"
+                 data-full="Graduation for 24 youth who completed an 8-week coding bootcamp covering HTML, CSS, JavaScript and basic backend concepts. Students presented final projects and received mentorship on pathways to internships and freelance work.">
+          <div class="event-media" aria-hidden="true">
+            <img src="https://res.cloudinary.com/disrdp2si/image/upload/v1783172679/agri_awel3q.png" alt="Graduates at coding bootcamp" />
+          </div>
+
+          <div class="event-content">
+            <div class="meta">
+              <span class="badge">Agriculture</span>
+              <span class="info">Jun 05, 2025 • Gisenyi</span>
+            </div>
+
+            <h3 class="title">Simple livestock farming</h3>
+
+            <p class="desc">
+              Our first cohort completed an intensive program and showcased apps for local problems — from farm marketplaces
+              to school management tools. Mentors and employers attended the demo day.
+            </p>
+
+            <div class="card-footer">
+             
+              <button style="background-color: orange;color: white;"  class="read-more-btn" aria-haspopup="dialog">Read more</button>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal / dialog -->
+  <div class="modal-overlay" id="event-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modal-title">
+    <div class="modal" role="document">
+      <div class="modal-grid">
+        <div class="modal-media" id="modal-media">
+          <img src="" alt="" id="modal-image" />
+        </div>
+
+        <div class="modal-body">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <h2 id="modal-title">Event Title</h2>
+            <button class="modal-close" id="modal-close" aria-label="Close dialog">✕</button>
+          </div>
+
+          <div class="meta" id="modal-meta">
+            <span class="info" id="modal-date">Date</span>
+            <span style="color:var(--muted)">•</span>
+            <span class="info" id="modal-location">Location</span>
+          </div>
+
+          <p id="modal-desc">Full event description goes here.</p>
+
+          <div class="modal-actions" style="margin-top:auto">
+            <button class="btn-secondary" id="modal-back">Back to events</button>
+            <button class="btn-primary" id="modal-share">Share / Download Photos</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  </section>
+  
+    
+    <!-- Causes End -->
+        
+<!-- Footer Start -->
+    <div class="container-fluid bg-dark text-white-50 footer mt-5 pt-5 wow fadeIn" data-wow-delay="0.1s">
+        <div class="container py-5">
+            <div class="row g-5">
+                <div class="col-lg-3 col-md-6">
+                    <h1 class="fw-bold text-primary mb-4">KURA<span class="text-white">HOUSE</span></h1>
+                    <p>Kura House non profit organisation</p>
+                    <div class="d-flex pt-2">
+                        <a class="btn btn-square me-1" href=""><i class="fab fa-twitter"></i></a>
+                        <a class="btn btn-square me-1" href=""><i class="fab fa-facebook-f"></i></a>
+                        <a class="btn btn-square me-1" href=""><i class="fab fa-youtube"></i></a>
+                        <a class="btn btn-square me-0" href=""><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="text-light mb-4">Address</h5>
+                    <p><i class="fa fa-map-marker-alt me-3"></i>Kigali - RWANDA</p>
+                    <p><i class="fa fa-phone-alt me-3"></i>+012 345 67890</p>
+                    <p><i class="fa fa-envelope me-3"></i>info@kurahouse.com</p>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="text-light mb-4">Quick Links</h5>
+                    <a class="btn btn-link" href="">About Us</a>
+                   
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="text-light mb-4">Newsletter</h5>
+                    <p>Subcribe to our news letter</p>
+                    <div class="position-relative mx-auto" style="max-width: 400px;">
+                        <input class="form-control bg-transparent w-100 py-3 ps-4 pe-5" type="text" placeholder="Your email">
+                        <button type="button" class="btn btn-primary py-2 position-absolute top-0 end-0 mt-2 me-2">SignUp</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="container-fluid copyright">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+                        &copy; <a href="#">Kura House</a>, All Right Reserved.
+                    </div>
+                    <div class="col-md-6 text-center text-md-end">
+                       
+                        Designed By <a href="">Christopher - Saltel</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Footer End -->
+
+
+    <!-- Back to Top -->
+    <a href="#" class="btn btn-lg btn-primary btn-lg-square back-to-top"><i class="bi bi-arrow-up"></i></a>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="lib/wow/wow.min.js"></script>
+    <script src="lib/easing/easing.min.js"></script>
+    <script src="lib/waypoints/waypoints.min.js"></script>
+    <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+    <script src="lib/parallax/parallax.min.js"></script>    
+    <script src="js/main.js"></script>
+
+</body>
+</html>
