@@ -132,8 +132,7 @@ return [
     'preview' => 'Preview',
     'no_media' => 'No media files',
     
-    // Settings
-    'settings' => 'Settings',
+    // Settings'settings' => 'Settings',
     'site_name' => 'Site Name',
     'logo' => 'Logo',
     'address' => 'Address',
